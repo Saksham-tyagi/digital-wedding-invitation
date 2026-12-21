@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Paransha and Saksham//Wedding//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:20270304-ps-nanihal@indore.wedding.invalid
+DTSTAMP:20261221T000000Z
+DTSTART:20270304T033000Z
+SUMMARY:Nanihal ki Mithas | Paransha & Saksham
+LOCATION:7th Cloud Club\, Bar & Resorts\, Indore\, Madhya Pradesh 452013
+DESCRIPTION:Paransha Vyas & Saksham Tyagi
+END:VEVENT
+END:VCALENDAR
