@@ -4,10 +4,12 @@ PRODID:-//Paransha and Saksham//Wedding//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20270304-ps-haldi@indore.wedding.invalid
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270303T043000Z
-SUMMARY:Phoolo ki Haldi | Paransha & Saksham
+SUMMARY:Phoolon Ki Haldi | Paransha & Saksham
 LOCATION:7th Cloud Club\, Bar & Resorts\, Indore\, Madhya Pradesh 452013
-DESCRIPTION:Paransha Vyas & Saksham Tyagi\nWear yellow.
+DESCRIPTION:Paransha Vyas & Saksham Tyagi\nA little sunshine\, a shower of
+  flowers and a whole lot of haldi. Come ready to laugh and leave covered 
+ in memories.
 END:VEVENT
 END:VCALENDAR

@@ -4,10 +4,12 @@ PRODID:-//Paransha and Saksham//Wedding//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20270304-ps-nanihal@indore.wedding.invalid
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270304T033000Z
-SUMMARY:Nanihal ki Mithas | Paransha & Saksham
+SUMMARY:Nanihal Ki Mithas | Paransha & Saksham
 LOCATION:7th Cloud Club\, Bar & Resorts\, Indore\, Madhya Pradesh 452013
-DESCRIPTION:Paransha Vyas & Saksham Tyagi
+DESCRIPTION:Paransha Vyas & Saksham Tyagi\nSome traditions are sweeter tha
+ n others. A morning filled with the warmth\, love and blessings of our na
+ nihal.
 END:VEVENT
 END:VCALENDAR

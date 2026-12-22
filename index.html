@@ -10,7 +10,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="art/narrow.webp" media="(max-aspect-ratio:11/10)" fetchpriority="high">
 <link rel="preload" as="image" href="art/cover.webp" media="(min-aspect-ratio:11001/10000)" fetchpriority="high">
-<link rel="stylesheet" href="invitation.css">
+<link rel="stylesheet" href="invitation.css?v=indore2">
 <noscript><style>#shower,#closeInvite,#music,#copy,.guide{display:none} .event{cursor:default}dialog{display:none}</style></noscript>
 <script>document.documentElement.className='sealed';window.addEventListener("load",function(){if(!window.inviteReady)document.documentElement.classList.remove("sealed")});if('scrollRestoration' in history)history.scrollRestoration='manual'</script>
 </head>
@@ -34,16 +34,45 @@
 <path d="M25 19C19 19 7 31 9 38C11 47 21 42 25 42C29 42 39 47 41 38C43 31 31 19 25 19Z"/>
 <ellipse cx="7" cy="21" rx="4.6" ry="7" transform="rotate(-24 7 21)"/><ellipse cx="43" cy="21" rx="4.6" ry="7" transform="rotate(24 43 21)"/><ellipse cx="18" cy="9" rx="5" ry="7.5" transform="rotate(-9 18 9)"/><ellipse cx="32" cy="9" rx="5" ry="7.5" transform="rotate(9 32 9)"/>
 </symbol>
+<linearGradient id="brass">
+ <stop stop-color="#6a3410"/><stop offset=".14" stop-color="#d39935"/><stop offset=".29" stop-color="#fff0a7"/><stop offset=".48" stop-color="#d28a20"/><stop offset=".68" stop-color="#a2520f"/><stop offset=".88" stop-color="#ffcf64"/><stop offset="1" stop-color="#754110"/>
+</linearGradient>
+<linearGradient id="oil" x2="0" y2="1">
+ <stop stop-color="#fff9ba"/><stop offset=".4" stop-color="#ffb027"/><stop offset="1" stop-color="#be3b03"/>
+</linearGradient>
+<symbol id="bell" viewBox="0 0 60 164">
+ <g stroke="#985416" stroke-linecap="round" stroke-linejoin="round" fill="url(#brass)">
+  <path d="M30 0v96" fill="none" stroke-width="1.5"/>
+  <path d="M30 9q-9 10 0 20q9-10 0-20m0 23q-9 10 0 20q9-10 0-20m0 23q-9 10 0 20q9-10 0-20" fill="none" stroke-width="2.2"/>
+  <circle cx="30" cy="8" r="3.5"/><circle cx="30" cy="30" r="3.7"/><circle cx="30" cy="53" r="3.7"/><circle cx="30" cy="76" r="4"/>
+  <path d="M30 79q-9 11-4 15h8q5-4-4-15Z"/>
+  <ellipse cx="30" cy="97" rx="9" ry="4"/>
+  <path d="M8 128Q11 103 30 98Q49 103 52 128L57 135H3Z"/>
+  <g fill="none" stroke-width="1.25"><path d="M14 124Q14 113 30 99Q46 113 46 124M23 125Q23 110 30 99Q37 110 37 125M10 118Q30 114 50 118M8 126Q30 122 52 126"/></g>
+  <path d="M4 132Q30 125 56 132L58 138H2Z"/>
+  <ellipse cx="30" cy="138" rx="28" ry="6" fill="#8b4209" stroke="#e6a73d" stroke-width="2"/>
+  <path d="M30 136v18" stroke="#bf7214" stroke-width="4"/>
+  <circle cx="30" cy="155" r="6"/><circle cx="7" cy="144" r="3.2"/><circle cx="17" cy="146" r="3.2"/><circle cx="43" cy="146" r="3.2"/><circle cx="53" cy="144" r="3.2"/>
+ </g>
+ <path d="M16 111Q22 103 28 102M9 130L33 128" fill="none" stroke="#fff2b4" stroke-width="1.4"/>
+</symbol>
+<symbol id="lamp" viewBox="0 0 72 52">
+ <path fill="#941c12" stroke="#fdc667" stroke-width="1.3" d="M3 31Q30 37 54 27L69 22Q56 48 31 45Q11 44 3 31Z"/>
+ <path fill="url(#brass)" d="M2 30Q38 25 65 22Q50 35 25 34Q12 34 2 30M14 38Q35 44 59 32Q36 48 14 38M24 46H45L48 49H21Z"/>
+ <path fill="#fed46f" d="M9 29Q37 26 59 25Q39 32 9 29Z"/>
+ <path fill="url(#oil)" d="M54 25C41 19 58 9 55 1C60 9 67 22 54 25Z"/>
+ <path fill="#ffffcd" d="M54 25Q50 22 56 12Q62 23 54 25"/>
+</symbol>
 </defs></svg>
 <div id="cover" role="region" aria-label="Wedding invitation">
-  <h1>Paransha &amp; Saksham · 4 March 2027 · Indore</h1>
+  <h1>Paransha &amp; Saksham · 3–4 March 2027 · Indore</h1>
   <img id="roses" decoding="async" src="art/brocade.webp" alt="" hidden>
   <canvas id="folds" aria-hidden="true"></canvas>
   <canvas id="gilding" aria-hidden="true"></canvas>
   <div class="dust" aria-hidden="true"></div>
   <button id="open" aria-controls="blessing" type="button" aria-label="Open Paransha and Saksham’s wedding invitation">
     <span class="wax" id="signet"><img src="art/champagne.webp" alt="" width="550" height="550" fetchpriority="high"></span>
-    <span class="hint caps">Tap to open<svg aria-hidden="true"><use href="#lotus"/></svg></span>
+    <span class="hint caps">Tap to open<svg aria-hidden="true" viewBox="0 0 164 51"><use href="#lotus"/></svg></span>
   </button>
 </div>
 <section id="blessing" aria-label="The first invitation" aria-describedby="mantra">
@@ -64,15 +93,20 @@
 </section>
 <main id="pages">
 <section id="invitation" aria-labelledby="couple">
+ <div class="invitation-sheet">
+  <div class="canopy" aria-hidden="true"></div>
+  <div class="lake" aria-hidden="true"></div>
+  <div class="bells" aria-hidden="true"><svg viewBox="0 0 60 164"><use href="#bell"/></svg><svg viewBox="0 0 60 164"><use href="#bell"/></svg></div>
   <div id="greeting">
-    <svg class="crown" aria-hidden="true"><use href="#lotus"/></svg>
-    <p>Together with their families,</p>
-    <h2 id="couple" tabindex="-1">Paransha <i>&amp;</i> Saksham</h2>
-    <p>invite you to celebrate their wedding</p>
-    <p class="caps">Thursday, 4 March 2027 <b></b> Indore</p>
+    <svg class="crown" aria-hidden="true" viewBox="0 0 164 51"><use href="#lotus"/></svg>
+    <p>Together with their families</p>
+    <h2 id="couple" tabindex="-1"><span>Paransha</span> <i>&amp;</i> <span>Saksham</span></h2>
+    <p>Request the pleasure of your company<br>as they begin their forever.</p>
+    <p class="caps"><span>3rd &amp; 4th March 2027</span> <span>Indore, Madhya Pradesh</span></p>
   </div>
   <button class="petals darkbtn interact" id="shower" type="button">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 9C3 2 2 15 10 13C2 21 16 24 13 15C20 23 24 10 15 12C23 3 10 1 12 9Z"/><circle cx="12.5" cy="12" r="2"/></svg>Shower petals</button>
+ </div>
 </section>
 <section id="story" class="paper page" aria-labelledby="ourstory">
  <div class="story-layout entrance">
@@ -80,28 +114,33 @@
   <article>
    <div class="caps">Our story</div>
    <h2 id="ourstory">One beautiful<br><i>little chaos</i></h2>
-   <p>Somewhere between two cities, countless conversations, little arguments, endless laughter and a thousand emotions, two people found their way to each other.</p>
-   <p>Paransha and Saksham — two different personalities, one beautiful little chaos. A love story that wasn’t always about grand gestures, but about finding comfort in each other, choosing each other and making even the simplest moments feel special.</p>
-   <p>There were disagreements, silly fights, stubborn hearts and plenty of you drive me crazy moments. But somehow, through it all, they kept finding their way back to each other.</p>
-   <p>And then came the promises, the families, the celebrations and a little ring that made everything official.</p>
-   <p>Now, they’re getting ready for forever — with dreams in their eyes, a thousand plans, and probably a few arguments about those plans too.</p>
+   <p>Somewhere between two cities, countless conversations, little arguments, endless laughter and a thousand emotions, two people found their way <span>to each other.</span></p>
+   <p>Paransha and Saksham — two different personalities, one beautiful little chaos. A love story that wasn’t always about grand gestures, but about finding comfort in each other, choosing each other and making even the simplest <span>moments feel special.</span></p>
+   <p>There were disagreements, silly fights, stubborn hearts and plenty of you drive me crazy moments. But somehow, through it all, they kept finding their way back <span>to each other.</span></p>
+   <p>And then came the promises, the families, the celebrations and a little ring that made <span>everything official.</span></p>
+   <p>Now, they’re getting ready for forever — with dreams in their eyes, a thousand plans, and probably a few arguments about <span>those plans too.</span></p>
+   <footer class="hand-note">
+     <svg class="crown" aria-hidden="true" viewBox="0 0 164 51"><use href="#lotus"/></svg>
+     <div>And amidst a thousand plans,<br>there’s one thing we both agree on…</div>
+     <strong>We’d love to have you there.</strong>
+   </footer>
   </article>
  </div>
 </section>
 <section id="events" class="page" aria-labelledby="festive">
   <div class="agenda entrance">
-    <svg class="crown" aria-hidden="true"><use href="#lotus"/></svg>
+    <svg class="crown" aria-hidden="true" viewBox="0 0 164 51"><use href="#lotus"/></svg>
     <h2 id="festive">The <i>festivities</i></h2>
     <p class="guide">All times in IST <span>·</span> Tap a ceremony for details</p>
     <div id="days">
       <div class="day"><h3>Wednesday, 3 March</h3><div class="list">
-        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos1"></span></span><span class="info"><span class="caps">10:00 am</span><span class="ename">Phoolo ki Haldi</span><span class="extra"><span class="yellow"></span>Wear yellow</span></span><svg class="icon"><use href="#next"/></svg></button>
+        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos1"></span></span><span class="info"><span class="caps">10:00 am</span><span class="ename">Phoolon Ki Haldi</span><span class="extra"><span class="yellow"></span>Wear yellow</span></span><svg class="icon"><use href="#next"/></svg></button>
         <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos2"></span></span><span class="info"><span class="caps">7:00 pm</span><span class="ename">The Promise Chapter</span><span class="extra">Engagement</span></span><svg class="icon"><use href="#next"/></svg></button>
       </div></div>
       <div class="day"><h3>Thursday, 4 March</h3><div class="list">
-        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos3"></span></span><span class="info"><span class="caps">9:00 am</span><span class="ename">Nanihal ki Mithas</span></span><svg class="icon"><use href="#next"/></svg></button>
-        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos4"></span></span><span class="info"><span class="caps">4:30 pm</span><span class="ename">The Baraat Procession</span><span class="extra">Band Baja Baarat</span></span><svg class="icon"><use href="#next"/></svg></button>
-        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos5"></span></span><span class="info"><span class="caps">7:00 pm</span><span class="ename">Mangal Phere</span></span><svg class="icon"><use href="#next"/></svg></button>
+        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos3"></span></span><span class="info"><span class="caps">9:00 am</span><span class="ename">Nanihal Ki Mithas</span></span><svg class="icon"><use href="#next"/></svg></button>
+        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos4"></span></span><span class="info"><span class="caps">4:30 pm</span><span class="ename">The Baraat</span><span class="extra">Band Baaja Baraat</span></span><svg class="icon"><use href="#next"/></svg></button>
+        <button class="event" type="button" aria-haspopup="dialog"><span class="arch"><span class="picture pos5"><span class="lights" aria-hidden="true"><svg viewBox="0 0 72 52"><use href="#lamp"/></svg><svg viewBox="0 0 72 52"><use href="#lamp"/></svg></span></span></span><span class="info"><span class="caps">7:00 pm</span><span class="ename">Mangal Phere</span></span><svg class="icon"><use href="#next"/></svg></button>
       </div></div>
     </div>
     <a class="save interact" href="calendar/celebrations.ics" download="Paransha-and-Saksham.ics"><svg class="icon"><use href="#cal"/></svg>Save all five to calendar</a>
@@ -109,18 +148,24 @@
 </section>
 <section id="family" class="paper page" aria-labelledby="ourfamily">
  <div class="kin entrance">
-  <svg class="crown" aria-hidden="true"><use href="#lotus"/></svg>
+  <svg class="crown" aria-hidden="true" viewBox="0 0 164 51"><use href="#lotus"/></svg>
+  <div class="tribute">
+    <div class="caps">With the eternal blessings of</div>
+    <p>Late Mrs. Mamta Tyagi</p>
+    <i>Forever in our hearts,<br>present in every celebration.</i>
+  </div>
   <h2 id="ourfamily">With love <i>from</i></h2>
   <div class="families">
     <div><h3>The Vyas family</h3>
       <div class="caps">Paransha’s parents</div><p>Mr. Anil S.K Vyas<br>Mrs. Chanchala Vyas</p>
       <div class="caps">Sister &amp; brother</div><p>Ms. Shrishti Vyas<br>Mr. Atyansh Vyas</p></div>
     <div><h3>The Tyagi family</h3>
-      <div class="caps">Saksham’s parents</div><p>Mr. Sanjay Kumar Tyagi<br>Late Mamta Tyagi</p>
+      <div class="caps">Saksham’s parents</div><p>Mr. Sanjay Kumar Tyagi<br>Late Mrs. Mamta Tyagi</p>
       <div class="caps">Brother &amp; bhabhi</div><p>Mr. Shrey Tyagi<br>Mrs. Vidhi Tyagi</p></div>
   </div>
   <div class="pets"><div class="pawprints" aria-hidden="true"><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg></div>
-  <p>“Tails up, hooman! Our favorite people<br>are getting married!”</p>
+  <p>Tails up, hoomans!<br>Our favourite people are getting married!</p>
+  <p>We approve of this union.<br>Treats are expected.</p>
   <div class="caps">Zoey, Coco &amp; Dobby</div></div>
  </div>
 </section>
@@ -135,7 +180,25 @@
   <div id="countdown" hidden><div class="numbers"><div><span></span>Days</div><div><span></span>Hours</div><div><span></span>Mins</div><div><span></span>Secs</div></div>
    <div class="caps">Until the Mangal Phere</div></div>
  </div>
- <button type="button" id="closeInvite" class="darkbtn interact"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a9 9 0 1 1 2 7"/></svg>Replay invitation</button>
+ <a href="#farewell" id="toFarewell" class="darkbtn interact">A note from us <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+</section>
+<section class="page" id="farewell" aria-labelledby="goodbye">
+ <div class="scene" role="img" aria-label="Paransha and Saksham stand hand in hand under a golden mandap by the palace lake, surrounded by floating diyas.">
+   <div class="mandap" aria-hidden="true">
+     <i class="glow"></i><i class="glow"></i><i class="glow"></i><i class="glow"></i>
+     <svg class="floating" viewBox="0 0 72 52"><use href="#lamp"/></svg><svg class="floating" viewBox="0 0 72 52"><use href="#lamp"/></svg><svg class="floating" viewBox="0 0 72 52"><use href="#lamp"/></svg>
+   </div>
+ </div>
+ <div class="dust" aria-hidden="true"></div>
+ <div class="farewell-note entrance">
+   <svg class="crown" aria-hidden="true" viewBox="0 0 164 51"><use href="#lotus"/></svg>
+   <h2 id="goodbye">Until we meet <i>in Indore…</i></h2>
+   <p>Your presence will make our celebration complete, and your blessings will make our journey beautiful.</p>
+   <p class="regards">With love and a little chaos,</p>
+   <div class="signature">Paransha <i>&amp;</i> Saksham</div>
+   <time class="caps" datetime="2027-03-04">04 · 03 · 2027</time>
+  <button type="button" id="closeInvite" class="darkbtn interact"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a9 9 0 1 1 2 7"/></svg>Replay invitation</button>
+ </div>
 </section>
 </main>
 <nav aria-label="Invitation" class="interact" id="nav">
@@ -144,13 +207,14 @@
 <a href="#events"><svg aria-hidden="true" class="icon"><use href="#cal"/></svg>Events</a>
 <a href="#family"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M15 4.8a3.5 3.5 0 0 1 0 6.6M17 13.3q5 1.3 5 6.7"/></svg>Family</a>
 <a href="#venue"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Venue</a>
+<a href="#farewell"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 8a5 5 0 0 1 10-1a5 5 0 0 1 10 1c0 5-7 10-10 13Z"/></svg>Finale</a>
 <button type="button" id="music" aria-pressed="false" aria-label="Play music" title="Play music"><svg class="icon"><use href="#sound"/></svg><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></button>
 </nav>
 <audio id="song" src="mast-magan.mp3" loop preload="metadata"></audio>
 <dialog id="detail" aria-describedby="message" aria-labelledby="ceremony">
   <button id="dismiss" type="button" aria-label="Close ceremony" autofocus><svg class="icon"><use href="#plus"/></svg></button>
   <div class="book" id="book">
-    <div class="artwindow"><div id="plate" class="picture"></div></div>
+    <div class="artwindow"><div id="plate" class="picture"></div><span class="lights" aria-hidden="true"><svg viewBox="0 0 72 52"><use href="#lamp"/></svg><svg viewBox="0 0 72 52"><use href="#lamp"/></svg></span></div>
     <div class="leaf">
       <div aria-live="polite" class="words">
         <div class="caps" id="when"></div><h2 id="ceremony"></h2>
@@ -164,6 +228,6 @@
   </div>
 </dialog>
 <div role="status" id="notice"></div>
-<script src="invitation.js"></script>
+<script src="invitation.js?v=indore2"></script>
 </body>
 </html>

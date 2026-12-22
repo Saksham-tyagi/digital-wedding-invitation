@@ -7,11 +7,41 @@ const smallScreen=window.matchMedia('(max-width:780px), (max-height:600px) and (
 const sections=all('main section'), links=all('#nav a'), events=all('.event');
 const dialog=byId('detail'), music=byId('music'), song=byId('song');
 const details=[
- ['Phoolo ki Haldi','Wed, 3 March 2027 · 10:00 am IST','Wear yellow','Come dressed in sunshine. We’ll bring the haldi and the flowers. You bring your best aim.','haldi'],
- ['The Promise Chapter','Wed, 3 March 2027 · 7:00 pm IST','Engagement','Two stubborn hearts, one easy yes. Join us for the exchange of rings.','promise'],
- ['Nanihal ki Mithas','Thu, 4 March 2027 · 9:00 am IST','','A sweet start to the wedding day, with the love and blessings of our maternal families.','nanihal'],
- ['The Baraat Procession','Thu, 4 March 2027 · 4:30 pm IST','Band Baja Baarat','When the dhol starts, find Saksham in the middle of it all. Come dance with the baraat!','baraat'],
- ['Mangal Phere','Thu, 4 March 2027 · 7:00 pm IST','','Be with us as we walk around the sacred fire and promise to keep choosing each other.','phere']
+  [
+    "Phoolon Ki Haldi",
+    "Wed, 3 March 2027 · 10:00 am IST",
+    "",
+    "A little sunshine, a shower of flowers and a whole lot of haldi. Come ready to laugh and leave covered in memories.",
+    "haldi"
+  ],
+  [
+    "The Promise Chapter",
+    "Wed, 3 March 2027 · 7:00 pm IST",
+    "Engagement",
+    "Two hearts, two rings and a promise that changes everything. Join us for an evening of love, laughter and a little sparkle.",
+    "promise"
+  ],
+  [
+    "Nanihal Ki Mithas",
+    "Thu, 4 March 2027 · 9:00 am IST",
+    "",
+    "Some traditions are sweeter than others. A morning filled with the warmth, love and blessings of our nanihal.",
+    "nanihal"
+  ],
+  [
+    "The Baraat",
+    "Thu, 4 March 2027 · 4:30 pm IST",
+    "Band Baaja Baraat",
+    "The dhol is ready, the groom is ready. Your dance moves better be ready too!",
+    "baraat"
+  ],
+  [
+    "Mangal Phere",
+    "Thu, 4 March 2027 · 7:00 pm IST",
+    "",
+    "Around the sacred fire, beneath a thousand blessings, two souls make seven promises for a lifetime together.",
+    "phere"
+  ]
 ];
 let noticeTimer, opening=false, active=0, watcher, previouslyFocused;
 function notice(message){
@@ -28,30 +58,95 @@ function sprinkles(box){
     box.appendChild(dot);
   }
 }
-function petals(count){
+function petals(count,driftAtEdges=false){
   if(reduced()||!Element.prototype.animate){notice('A shower of blessings for Paransha & Saksham!');return}
   const small=smallScreen.matches,steps=small?16:26;
   const remaining=Math.min(small?Math.ceil(count*.62):count,(small?55:110)-document.querySelectorAll('.petal').length);
   for(let i=0;i<remaining;i++){
     const petal=document.createElement('span');
     petal.className='petal';petal.setAttribute('aria-hidden','true');
-    const side=Math.random()*108-4,tilt=Math.random()*Math.PI*2,size=.46+Math.random()*.72;
-    const drift=Math.random()*18-9,scale=3+6*Math.random();
+    const side=driftAtEdges?(i%2?91:2)+Math.random()*6:Math.random()*108-4;
+    const tilt=Math.random()*Math.PI*2;
+    const size=driftAtEdges? .37+Math.random()*.36:.46+Math.random()*.72;
+    const drift=driftAtEdges?Math.random()*3-1.5:Math.random()*18-9,scale=driftAtEdges?2:3+6*Math.random();
     const frames=[];
     for(let j=0;j<=steps;j++){
       const t=j/steps;
       const x=side+t*drift+Math.sin(tilt+t*10)*scale;
       const y=Math.pow(t,1.14)*116;
-      frames.push({transform:'translate3d('+x+'vw,'+y+'vh,0) rotate('+(tilt*71+t*400)+'deg) rotateX('+(tilt*110+t*570)+'deg) scale('+size+')',opacity:t < .84 ? .95 : Math.max(0,(1-t)*6)});
+      frames.push({transform:'translate3d('+x+'vw,'+y+'vh,0) rotate('+(tilt*71+t*400)+'deg) rotateX('+(tilt*110+t*570)+'deg) scale('+size+')',opacity:(driftAtEdges? .62:1)*(t<.84? .95:Math.max(0,(1-t)*6))});
     }
     document.body.appendChild(petal);
     const anim=petal.animate(frames,{duration:3700+Math.random()*3250,delay:Math.random()*1950});
     anim.onfinish=anim.oncancel=()=>petal.remove();
   }
 }
+let sceneIndex=-1,sceneTimer,fadeFrame=0,fadeToken=0,playingLevel=.82;
+let audioBus,levelNode;
+const normalLevel=()=>sceneIndex===sections.length-1? .56:.82;
+function initLevel(){
+  // Most browsers accept media volume directly. A Web Audio gain node also
+  // permits fades on devices that reserve the element volume for system controls.
+  if(levelNode){if(audioBus.state==='suspended')audioBus.resume().catch(()=>{});return}
+  try{
+    song.volume=.82;
+    if(Math.abs(song.volume-.82)<.01)return;
+    const Context=window.AudioContext||window.webkitAudioContext;
+    if(!Context||!song.src||song.src.startsWith('file:'))return;
+    const bus=new Context(),level=bus.createGain();
+    level.connect(bus.destination);
+    const source=bus.createMediaElementSource(song);
+    source.connect(level);
+    levelNode=level;audioBus=bus;
+    bus.resume().catch(()=>{});
+  }catch{}
+}
+function setLevel(value){
+  playingLevel=Math.max(0,Math.min(1,value));
+  try{
+    if(levelNode)levelNode.gain.value=playingLevel;
+    else song.volume=playingLevel;
+  }catch{}
+}
+function stopFade(){
+  fadeToken++;
+  if(fadeFrame)cancelAnimationFrame(fadeFrame);
+  fadeFrame=0;
+}
+function fadeTo(level,duration,done){
+  stopFade();
+  const token=fadeToken,from=playingLevel,started=performance.now();
+  if(document.hidden||song.paused){setLevel(level);if(done)done();return}
+  function frame(now){
+    if(token!==fadeToken)return;
+    const t=Math.min(1,Math.max(0,(now-started)/duration));
+    setLevel(from+(level-from)*(.5-.5*Math.cos(t*Math.PI)));
+    if(t<1)fadeFrame=requestAnimationFrame(frame);
+    else{fadeFrame=0;if(done)done()}
+  }
+  fadeFrame=requestAnimationFrame(frame);
+}
+function changeMusic(dip,speed){
+  if(quiet||song.paused||document.hidden)return;
+  fadeTo(dip,speed,()=>fadeTo(normalLevel(),1150));
+}
+function changeSection(n){
+  if(sceneIndex===n)return;
+  const previous=sceneIndex;
+  sceneIndex=n;clearTimeout(sceneTimer);
+  if(previous<0||opening)return;
+  sceneTimer=setTimeout(()=>{
+    if(sceneIndex!==n||document.hidden||doc.classList.contains('sealed')||doc.classList.contains('praying'))return;
+    // Wait for navigation to settle so skipped pages never trigger stacked effects.
+    const last=n===sections.length-1;
+    changeMusic(last? .24:.54,last?860:520);
+    if(!last&&!reduced()&&!dialog.open&&Element.prototype.animate)petals(7,true);
+  },160);
+}
 function refreshNav(){
-  if(doc.classList.contains('sealed'))return;
+  if(doc.classList.contains('sealed')||doc.classList.contains('praying'))return;
   const n=sections.reduce((a,s,i)=>s.getBoundingClientRect().top<=innerHeight*.43?i:a,0);
+  changeSection(n);
   links.forEach((l,i)=>i===n?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'));
 }
 let queued=false;
@@ -81,8 +176,15 @@ function playFilm(manual=false){
 offering.addEventListener('playing',()=>offering.classList.remove('still'));
 offering.addEventListener('error',()=>showPoster());
 async function playTrack(resetPosition){
+  stopFade();
+  initLevel();
   if(resetPosition && song.readyState>0)song.currentTime=0;
-  try{await song.play()}catch(err){
+  setLevel(.025);
+  try{
+    const token=fadeToken;
+    await song.play();
+    if(token===fadeToken&&!quiet&&!song.paused)fadeTo(normalLevel(),resetPosition?1250:470);
+  }catch(err){
     if(err.name!=='AbortError')notice('Tap the speaker to start the music.');
   }
   updateSong();
@@ -162,14 +264,14 @@ function stationery(sheet,foil,rose,w,h,pixelRatio,portrait,stretch){
     c.restore();
   }
   function flap(lower,tip,heat){
-    const y=lower?h:0, x=w*(portrait?.045:.145);
+    const y=lower?h:0, x=w*(portrait? .045:.145);
     c.save();
     c.beginPath();c.moveTo(x,y);c.lineTo(X,tip);c.lineTo(w-x,y);c.closePath();c.clip();
     const fill=shade(c.createLinearGradient(X,y,X,tip),lower?
       [[0,'#31040b'],[.58,'#48060b'],[1,'#280108']]:
       [[0,'#4d0510'],[.32,'#63101b'],[.84,'#45040b'],[1,'#35020b']]);
     c.fillStyle=fill;c.fillRect(0,0,w,h);
-    light(X,tip,U*.72,[[0,'#ffb052d9'],[.48,'#d56938a4'],[1,'#d5693800']],heat*(lower?.4:.68));
+    light(X,tip,U*.72,[[0,'#ffb052d9'],[.48,'#d56938a4'],[1,'#d5693800']],heat*(lower? .4:.68));
     texture();
     c.restore();
     seam(x,y,tip,lower,heat);
@@ -178,8 +280,8 @@ function stationery(sheet,foil,rose,w,h,pixelRatio,portrait,stretch){
   function vine(ctx,alpha){
     if(!rose.naturalWidth||!alpha)return;
     ctx.save();
-    const rh=Math.min(h*(portrait?.472:.49),w*(portrait?.84:.435));
-    const rw=Math.min(rh*.361,w*(portrait?.287:.142));
+    const rh=Math.min(h*(portrait? .472:.49),w*(portrait? .84:.435));
+    const rw=Math.min(rh*.361,w*(portrait? .287:.142));
     const left=portrait?w*.041:X-w*.189-rw*.51;
     ctx.globalAlpha*=alpha;
     ctx.drawImage(rose,left,Y-rh*.53,rw,rh);ctx.restore();
@@ -230,9 +332,9 @@ function stationery(sheet,foil,rose,w,h,pixelRatio,portrait,stretch){
     if(head<.999)flap(false,top,heat);
     if(!t){
       f.clearRect(0,0,w,h);
-      f.save();f.beginPath();f.moveTo(0,0);f.lineTo(w*(portrait?.045:.145),0);f.lineTo(X,Y);
-      f.lineTo(w*(portrait?.955:.855),0);f.lineTo(w,0);f.lineTo(w,h);f.lineTo(w*(portrait?.955:.855),h);
-      f.lineTo(X,Y);f.lineTo(w*(portrait?.045:.145),h);f.lineTo(0,h);f.closePath();f.clip();
+      f.save();f.beginPath();f.moveTo(0,0);f.lineTo(w*(portrait? .045:.145),0);f.lineTo(X,Y);
+      f.lineTo(w*(portrait? .955:.855),0);f.lineTo(w,0);f.lineTo(w,h);f.lineTo(w*(portrait? .955:.855),h);
+      f.lineTo(X,Y);f.lineTo(w*(portrait? .045:.145),h);f.lineTo(0,h);f.closePath();f.clip();
       mirror(f,()=>vine(f,.69));f.restore();frame(f);
     }
     frame(c);shine(flare,part);
@@ -326,7 +428,8 @@ function enter(){
   window.scrollTo({top:0,behavior:'instant'});
   byId('couple').focus({preventScroll:true});
   theme('#fff3db');
-  if(!reduced())setTimeout(()=>{if(window.scrollY<innerHeight*.5)petals(40)},620);
+  changeMusic(.31,410);
+  if(!reduced())setTimeout(()=>{if(!doc.classList.contains('sealed')&&!doc.classList.contains('praying')&&window.scrollY<innerHeight*.5)petals(40)},620);
   setTimeout(()=>{
     offering.pause();
     doc.classList.remove('welcoming');
@@ -335,7 +438,8 @@ function enter(){
 }
 function reset(){
   if(opening)return;
-  if(!song.paused)song.pause();
+  clearTimeout(sceneTimer);sceneIndex=-1;
+  if(!song.paused)fadeTo(0,480,()=>{if(doc.classList.contains('sealed'))song.pause()});
   offering.pause();
   doc.classList.add('sealed');
   theme('#580411');
@@ -357,7 +461,7 @@ try{envelope=mountEnvelope()}catch(error){
   // The seal, music, and invitation remain available if a browser blocks canvas.
   console.warn('Envelope effects unavailable',error);
 }
-links.forEach(l=>l.addEventListener('click',e=>{
+[...links,byId('toFarewell')].forEach(l=>l.addEventListener('click',e=>{
   e.preventDefault();
   byId(l.hash.slice(1)).scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
 }));
@@ -384,10 +488,10 @@ function updateSong(){
     button.setAttribute('aria-label',button.title);
   }
 }
-song.volume=.82;
+setLevel(.82);
 function toggleMusic(){
   quiet=!song.paused;
-  if(quiet)song.pause();
+  if(quiet){stopFade();song.pause()}
   else playTrack(false);
   updateSong();
 }
@@ -396,6 +500,7 @@ prayerMusic.addEventListener('click',toggleMusic);
 song.addEventListener('play',updateSong);song.addEventListener('pause',updateSong);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
+    stopFade();clearTimeout(sceneTimer);
     playingBeforeHide=!song.paused;filmBeforeHide=!offering.paused;
     song.pause();offering.pause();
   }else{
@@ -440,6 +545,7 @@ function display(index,direction=1){
   active=(index+details.length)%details.length;
   let [title,when,subtitle,description,slug]=details[active];
   byId('when').textContent=when;
+  dialog.classList.toggle('phere',active===4);
   byId('ceremony').textContent=title;
   byId('subtitle').textContent=subtitle;
   byId('message').textContent=description;

@@ -4,10 +4,11 @@ PRODID:-//Paransha and Saksham//Wedding//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20270304-ps-baraat@indore.wedding.invalid
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270304T110000Z
-SUMMARY:The Baraat Procession | Paransha & Saksham
+SUMMARY:The Baraat | Paransha & Saksham
 LOCATION:7th Cloud Club\, Bar & Resorts\, Indore\, Madhya Pradesh 452013
-DESCRIPTION:Paransha Vyas & Saksham Tyagi\nBand Baja Baarat
+DESCRIPTION:Paransha Vyas & Saksham Tyagi\nBand Baaja Baraat\nThe dhol is 
+ ready\, the groom is ready. Your dance moves better be ready too!
 END:VEVENT
 END:VCALENDAR

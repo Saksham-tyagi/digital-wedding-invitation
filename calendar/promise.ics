@@ -4,10 +4,12 @@ PRODID:-//Paransha and Saksham//Wedding//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20270304-ps-promise@indore.wedding.invalid
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270303T133000Z
 SUMMARY:The Promise Chapter | Paransha & Saksham
 LOCATION:7th Cloud Club\, Bar & Resorts\, Indore\, Madhya Pradesh 452013
-DESCRIPTION:Paransha Vyas & Saksham Tyagi\nEngagement
+DESCRIPTION:Paransha Vyas & Saksham Tyagi\nEngagement\nTwo hearts\, two ri
+ ngs and a promise that changes everything. Join us for an evening of love
+ \, laughter and a little sparkle.
 END:VEVENT
 END:VCALENDAR
